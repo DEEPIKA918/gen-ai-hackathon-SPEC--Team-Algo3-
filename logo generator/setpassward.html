@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup</title>
+<link rel="stylesheet" href="setpassward.css">
+</head>
+<body>
+
+<h2>Sign Up</h2>
+<div id="message"></div>
+
+<input type="password" id="password" placeholder="Enter Password">
+<input type="password" id="confirmPassword" placeholder="Confirm Password">
+<button onclick="signup()">Sign Up</button>
+
+<script>
+function signup() {
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const messageDiv = document.getElementById('message');
+
+    if(password === "" || confirmPassword === "") {
+        messageDiv.style.color = "yellow";
+        messageDiv.textContent = "Please fill both fields!";
+        return;
+    }
+
+    if(password === confirmPassword) {
+        messageDiv.style.color = "#00ff88";
+        messageDiv.textContent = "Signup Successful! Redirecting to login...";
+        // Redirect after 2 seconds
+        setTimeout(() => {
+            window.location.href = "login.html"; // Replace with your login page URL
+        }, 2000);
+    } else {
+        messageDiv.style.color = "red";
+        messageDiv.textContent = "Passwords do not match!";
+    }
+}
+</script>
+
+</body>
+</html>

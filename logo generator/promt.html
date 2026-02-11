@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prompt Page</title>
+    <link rel="stylesheet" href="promt.css">
+</head>
+<body>
+
+<div class="login-card">
+    <h2>Enter the Prompt</h2>
+
+    <input type="text" id="promptInput" placeholder="Type 'ice cream' or 'trip'" required>
+
+    <button onclick="generatePrompt()">Generate</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+function generatePrompt() {
+    const prompt = document.getElementById("promptInput").value.trim().toLowerCase();
+    const messageDiv = document.getElementById("message");
+
+    if (!prompt) {
+        messageDiv.style.color = "red";
+        messageDiv.textContent = "Please enter a prompt!";
+        return;
+    }
+
+    // Show message
+    messageDiv.style.color = "green";
+    messageDiv.textContent = `Prompt generated: "${prompt}"`;
+
+    // Redirect to gallery with prompt
+    window.location.href = "gallery.html?prompt=" + encodeURIComponent(prompt);
+}
+</script>
+
+</body>
+</html>

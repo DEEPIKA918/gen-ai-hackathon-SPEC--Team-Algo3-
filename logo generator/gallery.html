@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gallery</title>
+    <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<h2 id="title"></h2>
+
+<div class="gallery" id="gallery"></div>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const prompt = urlParams.get("prompt");
+
+document.getElementById("title").textContent = "Results for: " + prompt;
+
+const gallery = document.getElementById("gallery");
+
+let images = [];
+
+// Show images based on prompt
+if (prompt === "ice cream") {
+    images = [
+        "images/ice1.jpg.jpeg",
+        "images/ice2.jpg.jpeg",
+        "images/ice3.jpg.jpeg",
+        "images/ice4.jpg.jpeg",
+        "images/ice5.jpg.jpeg"
+    ];
+} else if (prompt === "trip") {
+    images = [
+        "images/trip1.jpeg",
+        "images/trip2.jpeg",
+        "images/trip3.jpeg",
+        "images/trip4.jpeg",
+        "images/trip5.jpeg"
+    ];
+} else {
+    gallery.innerHTML = "<p>No images found for this prompt.</p>";
+}
+
+// Display images
+images.forEach(function(imgSrc) {
+    const img = document.createElement("img");
+    img.src = imgSrc;
+    gallery.appendChild(img);
+});
+</script>
+
+</body>
+</html>

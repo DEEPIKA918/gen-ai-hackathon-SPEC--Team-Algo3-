@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="login-card">
+    <h2>Login</h2>
+
+    <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter email" required>
+    </div>
+
+    <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password" required>
+    </div>
+
+    <button class="login-btn" onclick="login()">Login</button>
+
+    <!-- Message shown after login -->
+    <p id="loginMessage" style="margin-top:10px; font-weight:bold;"></p>
+
+    <p class="signup-text">
+        Don't have an account?
+        <a href="signup.html">Sign Up</a>
+    </p>
+</div>
+
+<script>
+function login() {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const message = document.getElementById('loginMessage');
+
+    if(email && password) {
+        // Show success message
+        message.style.color = "green";
+        message.textContent = "Login Successful! Redirecting to prompt page...";
+
+        // Optional: store email for use in prompt page
+        localStorage.setItem('currentUserEmail', email);
+
+        // Redirect after 2 seconds
+        setTimeout(() => {
+            window.location.href = "promt.html";
+        }, 2000);
+    } else {
+        // If fields empty
+        message.style.color = "red";
+        message.textContent = "Please enter email and password!";
+    }
+}
+</script>
+
+</body>
+</html>

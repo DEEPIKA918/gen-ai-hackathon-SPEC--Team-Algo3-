@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up</title>
+<link rel="stylesheet" href="signup.css">
+</head>
+<body>
+
+<div class="signup-card">
+    <h1>SIGN UP</h1>
+
+    <!-- Name -->
+    <input type="text" id="name" placeholder="Enter Full Name">
+
+    <!-- Gender -->
+    <select id="gender">
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <!-- Date of Birth -->
+    <input type="date" id="dob">
+
+    <!-- Phone Number -->
+    <input type="text" id="phone" placeholder="Enter Phone Number">
+
+    <!-- Email for OTP -->
+    <input type="email" id="email" placeholder="Enter Email">
+
+    <!-- Generate OTP Button -->
+    <button onclick="generateOTP()">Generate OTP</button>
+
+    <!-- Show OTP for demo purposes -->
+    <p id="otpDisplay" style="color:yellow; font-weight:bold;"></p>
+
+    <!-- OTP Input -->
+    <input type="text" id="otpInput" placeholder="Enter OTP" style="display:none;">
+
+    <!-- Verify OTP Button -->
+    <button id="verifyBtn" onclick="verifyOTP()" style="display:none;">Verify OTP</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+let otp = "";
+
+// Generate random OTP
+function generateOTP() {
+    const email = document.getElementById('email').value.trim();
+    if (!email) {
+        showMessage("Please enter your email first!", "red");
+        return;
+    }
+
+    otp = Math.floor(1000 + Math.random() * 9000).toString();
+    // Show OTP for demo
+    document.getElementById('otpDisplay').textContent = `Your OTP is: ${otp}`;
+
+    // Show input and verify button
+    document.getElementById('otpInput').style.display = "block";
+    document.getElementById('verifyBtn').style.display = "block";
+
+    showMessage("OTP generated! Enter it below.", "green");
+}
+
+// Verify OTP
+function verifyOTP() {
+    const enteredOTP = document.getElementById('otpInput').value.trim();
+    if (enteredOTP === otp) {
+        showMessage("OTP verified! Redirecting to password page...", "green");
+        setTimeout(() => {
+            window.location.href = "setpassward.html"; // Redirect to password page
+        }, 2000);
+    } else {
+        showMessage("Incorrect OTP! Try again.", "red");
+    }
+}
+
+// Show message
+function showMessage(msg, color) {
+    const messageDiv = document.getElementById('message');
+    messageDiv.style.color = color;
+    messageDiv.textContent = msg;
+}
+</script>
+
+</body>
+</html>

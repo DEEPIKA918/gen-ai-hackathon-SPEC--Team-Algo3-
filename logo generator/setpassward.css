@@ -1,0 +1,44 @@
+body {
+    font-family: Arial, sans-serif;
+    background: url("passward.jpg.jpeg") no-repeat center center/cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+
+h2 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+#message {
+    color: #00ff88;
+    margin-bottom: 15px;
+}
+
+/* Inputs */
+input {
+    width: 280px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin: 8px 0;
+}
+
+/* Button */
+button {
+    padding: 10px 20px;
+    border: none;
+    background: #007bff;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #0056b3;
+}

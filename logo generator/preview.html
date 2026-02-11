@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Preview Image</title>
+    <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+
+<h2>Selected Image</h2>
+
+<img id="selectedImage">
+
+<br>
+
+<a id="downloadBtn" download>
+    <button>Download</button>
+</a>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const imgSrc = urlParams.get("img");
+
+document.getElementById("selectedImage").src = imgSrc;
+
+const downloadBtn = document.getElementById("downloadBtn");
+downloadBtn.href = imgSrc;
+downloadBtn.setAttribute("download", "icecream-image.jpg");
+</script>
+
+</body>
+</html>
